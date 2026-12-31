@@ -1,5 +1,37 @@
 # Dev Notes
 
+## 2026-09-29
+
+### Понятное сообщение при неудачном входе
+
+**Область:** Frontend
+
+**Что изменилось:**
+- `client.js`: `request()` теперь прикрепляет HTTP-статус к ошибке (`error.status`)
+- `ProfilePanel.js`: при 401 от `/api/auth/login` в форме логина выводится «Пользователь с таким логином и паролем не найден.» вместо технического «Request failed with status 401»; другие ошибки показываются как раньше
+
+**Затронутые пути:**
+- `AspNetReactApp/ClientApp/src/api/client.js`
+- `AspNetReactApp/ClientApp/src/components/ProfilePanel.js`
+
+## 2026-09-28
+
+### Валидация формата email сотрудников (Leaders/Executors)
+
+**Область:** Backend | Frontend
+
+**Что изменилось:**
+- Backend: новый хелпер `AspNetReactApp/Validation/EmailValidator.cs` (regex `^[^\s@]+@[^\s@]+\.[^\s@]+$`)
+- `LeadersController`/`ExecutorsController`: POST и PUT возвращают 400 `Invalid email format.` при неверном формате email (раньше PUT вообще не проверял email и падал в 500 на null/пустой строке)
+- `Home.js`: формы добавления Leader/Executor и модалка редактирования проверяют формат email (хелпер `isValidEmail`, тот же regex) и показывают текст «Некорректный формат email» через `invalid-feedback` (раньше ошибки задавались, но не выводились)
+
+**Затронутые пути:**
+- `AspNetReactApp/Validation/EmailValidator.cs` (новый)
+- `AspNetReactApp/Controllers/LeadersController.cs`
+- `AspNetReactApp/Controllers/ExecutorsController.cs`
+- `AspNetReactApp/ClientApp/src/components/Home.js`
+
+
 ## 2026-08-14
 
 ### Создан файл mimo.md с предложениями по развитию проекта
